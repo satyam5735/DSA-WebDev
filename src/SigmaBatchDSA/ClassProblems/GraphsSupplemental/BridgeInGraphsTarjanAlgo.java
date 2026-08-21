@@ -15,6 +15,7 @@ public class BridgeInGraphsTarjanAlgo {
     // Condition to be a bridge: only one path to go from Bundle of nodes U to Bundle of node V
     // Condition: src: dt[U] < low[V]: dest
 
+    // Simple rule: 1. check low-low: if same then check time-low: if time < low - then bridge; if low-low not same then update the lowest low
 
 
 
@@ -45,13 +46,13 @@ public class BridgeInGraphsTarjanAlgo {
 
         graph[3].add(new Edge(3, 0));
         graph[3].add(new Edge(3, 4));
-        graph[3].add(new Edge(3, 5));
+        //graph[3].add(new Edge(3, 5));
 
         graph[4].add(new Edge(4, 3));
-        graph[4].add(new Edge(4, 5));
+        //graph[4].add(new Edge(4, 5));
 
-        graph[5].add(new Edge(5, 3));
-        graph[5].add(new Edge(5, 4));
+        //graph[5].add(new Edge(5, 3));
+        //graph[5].add(new Edge(5, 4));
     }
 
     public static void dfs(ArrayList<Edge>[] graph, int curr, int par, int dt[], int low[], boolean vis[], int time) {
@@ -61,6 +62,18 @@ public class BridgeInGraphsTarjanAlgo {
 
         for(int i=0; i<graph[curr].size(); i++) {
             Edge e =  graph[curr].get(i); //e.src -> e.dest
+            int neigh = e.dest;
+            if(neigh == par) {
+                continue;
+            } else if(!vis[neigh]){
+                dfs(graph, neigh, curr, dt, low, vis, time);
+                low[curr] = Math.min(low[curr], low[neigh]);
+                if(dt[curr] < low[neigh]){
+                    System.out.println("Bridge: " + curr + " ----- " + neigh);
+                }
+            } else{
+                low[curr] = Math.min(low[curr], dt[neigh]);
+            }
         }
     }
     public static void tarjanBridge(ArrayList<Edge> graph[], int V){
@@ -81,7 +94,6 @@ public class BridgeInGraphsTarjanAlgo {
 
         ArrayList<Edge>[] graph = new ArrayList[V];
         createGraph(graph);
+        tarjanBridge(graph, V);
     }
-
-
 }
