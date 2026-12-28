@@ -88,26 +88,96 @@ package Revision_Daywise;
 //}
 
 
-public class Trial {
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Scanner;
+
+//public class Trial {
+//    public static void main(String[] args) {
+//        // 1. Capture the start time
+//        long startTime = System.nanoTime();
+//
+//        // 2. The loop (Notice we DO NOT print inside the loop)
+//        long count = 0;
+//        for (int i = 1; i <= 1_000_000_000; i++) {
+//            count++;
+//        }
+//
+//        // 3. Capture the end time
+//        long endTime = System.nanoTime();
+//
+//        // 4. Calculate the duration
+//        long durationInNanoseconds = endTime - startTime;
+//        // Convert to seconds for readability
+//        double durationInSeconds = (double) durationInNanoseconds / 1_000_000_000;
+//
+//        System.out.println("Finished counting to 1 billion!");
+//        System.out.println("Time taken: " + durationInSeconds + " seconds");
+//    }
+//    public static void main (String[] args) {
+//        Scanner sc = new Scanner(System.in);
+//        String s = sc.nextLine();
+//        StringBuilder sb = new StringBuilder();
+//        for(int i = 0; i < s.length(); i++){
+//            String binary = Integer.toBinaryString((int)s.charAt(i));
+//
+//            if(binary.length() == 8){
+//                sb.append(binary);
+//            } else if(binary.length() < 8){
+//                sb.append("0" + binary);
+//            } else{
+//                System.out.println("Error");
+//            }
+//        }
+//        System.out.println(sb);
+//        String binary = sb.toString();
+//        int left = 0;
+//        int right = sb.length()-1;
+//        boolean found = true;
+//        while(left < right){
+//            if(binary.charAt(left) == binary.charAt(right)){
+//                found = true;
+//                left++;
+//                right--;
+//            }else{
+//                found = false;
+//                break;
+//            }
+//        }
+//        if(found){
+//            System.out.println("Palindrome");
+//        } else{
+//            System.out.println("Not Palindrome");
+//        }
+//    }
+//}
+import java.util.Arrays;
+class Set {
     public static void main(String[] args) {
-        // 1. Capture the start time
-        long startTime = System.nanoTime();
-
-        // 2. The loop (Notice we DO NOT print inside the loop)
-        long count = 0;
-        for (int i = 1; i <= 1_000_000_000; i++) {
-            count++;
+        HashSet<Integer> set = new HashSet<>();
+        int nums[] = {3,5,7};
+        for(int i = 0; i < nums.length; i++){
+            set.add(nums[i]);
         }
-
-        // 3. Capture the end time
-        long endTime = System.nanoTime();
-
-        // 4. Calculate the duration
-        long durationInNanoseconds = endTime - startTime;
-        // Convert to seconds for readability
-        double durationInSeconds = (double) durationInNanoseconds / 1_000_000_000;
-
-        System.out.println("Finished counting to 1 billion!");
-        System.out.println("Time taken: " + durationInSeconds + " seconds");
+        int lower = 1;
+        int upper = 12;
+        int x = lower;
+        ArrayList<int[]> list = new ArrayList<>();
+        while(x <= upper){
+            if(set.contains(x)){
+                x++;
+            } else{
+                int start = x;
+                while(!set.contains(x) && x <= upper){
+                    x++;
+                }
+                int end = x - 1;
+                int[] pair = {start, end};
+                list.add(pair);
+            }
+        }
+        int[][] answer = list.toArray(new int[0][]);
+        System.out.println(Arrays.deepToString(answer));
     }
 }
+
