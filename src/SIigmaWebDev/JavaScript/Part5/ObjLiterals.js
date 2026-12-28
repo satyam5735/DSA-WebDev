@@ -71,5 +71,5 @@ while(true) {
     //     guess = prompt("Your guess was wrong. Please try again");
     // }
 
-    // Changing Values from Different Devic
+    // Changing Values from Different Devices
 }
