@@ -71,5 +71,5 @@ while(true) {
     //     guess = prompt("Your guess was wrong. Please try again");
     // }
 
-    // Changes made from this temporary Device
+    // Changing Values from Different Device
 }
